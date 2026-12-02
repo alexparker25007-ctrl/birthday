@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday Ruzina!</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<style>
+/* ===== COLORS: change these to restyle the whole page ===== */
+:root{
+  --bg1:#fff0f5;      /* background gradient start */
+  --bg2:#fbd5e6;      /* background gradient end */
+  --card:#fffafc;     /* card background */
+  --ink:#7a3158;      /* body text */
+  --head:#b83270;     /* headings */
+  --btn:#d94f91;      /* buttons */
+  --shadow:#b84f7933;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg1:#2a1020;--bg2:#4a1a38;--card:#3a1630;--ink:#f6d3e5;--head:#ff9ccb;--btn:#e0589a;--shadow:#00000055}
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;
+  font-family:Georgia,"Times New Roman",serif;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2));
+  color:var(--ink);overflow-x:hidden;
+}
+.page{
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  padding:28px 18px;animation:fade .8s ease;
+}
+.hidden{display:none!important}
+@keyframes fade{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(2.2rem,9vw,3.6rem);margin:10px 0;color:var(--head);line-height:1.1}
+h2{font-family:"Dancing Script","Brush Script MT",cursive;font-size:2rem;margin:8px 0;color:var(--head)}
+p{line-height:1.8;font-size:1.05rem;margin:8px 0}
+
+button{
+  border:0;border-radius:30px;padding:14px 30px;margin-top:20px;
+  background:var(--btn);color:#fff;font:inherit;font-size:1rem;
+  cursor:pointer;box-shadow:0 6px 18px var(--shadow);transition:transform .2s;
+}
+button:active{transform:scale(.95)}
+
+.card{max-width:440px;width:100%;padding:28px 22px;background:var(--card);border-radius:24px;box-shadow:0 12px 36px var(--shadow)}
+
+/* Gift */
+.gift{font-size:110px;cursor:pointer;animation:bounce 1.5s infinite;filter:drop-shadow(0 8px 10px var(--shadow))}
+@keyframes bounce{50%{transform:translateY(-14px) rotate(-3deg)}}
+
+/* Balloons */
+.balloon{position:fixed;bottom:-100px;font-size:44px;animation:up 8s linear forwards;pointer-events:none;z-index:0}
+@keyframes up{to{transform:translateY(-125vh) rotate(15deg)}}
+.page>*{position:relative;z-index:1}
+
+/* Cake */
+.cake{position:relative;width:200px;margin:34px auto 6px;cursor:pointer}
+.candles{display:flex;justify-content:space-around;padding:0 28px}
+.candle{position:relative;width:12px;height:42px;background:repeating-linear-gradient(45deg,#fff,#fff 6px,#ff9cc6 6px,#ff9cc6 12px);border-radius:3px}
+.flame{position:absolute;left:50%;top:-24px;width:14px;height:22px;margin-left:-7px;
+  background:radial-gradient(circle at 50% 70%,#fff6a0,#ffb300 60%,#ff6a00);
+  border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+  animation:flick .25s infinite alternate;transform-origin:50% 100%;transition:opacity .4s,transform .4s}
+@keyframes flick{to{transform:scale(.88,1.08) rotate(3deg)}}
+.out .flame{opacity:0;transform:scale(0)}
+.tier1{height:46px;background:#f7a6c8;border-radius:12px 12px 0 0;border-bottom:8px solid #fff}
+.tier2{height:54px;background:#e8689e;border-radius:0 0 14px 14px;width:116%;margin-left:-8%;border-top:8px solid #fff}
+
+/* Confetti canvas */
+#fx{position:fixed;inset:0;pointer-events:none;z-index:5}
+</style>
+</head>
+
+<body>
+<canvas id="fx"></canvas>
+
+<!-- PAGE 1: GIFT -->
+<section class="page" id="intro">
+  <div class="gift" onclick="openGift()">🎁</div>
+  <h2>A little surprise for you…</h2>
+  <p>Someone special has a birthday today!</p>
+  <button onclick="openGift()">Open Your Gift 💗</button>
+</section>
+
+<!-- PAGE 2: CAKE + GREETING -->
+<section class="page hidden" id="cake">
+  <div class="card">
+    <p>It’s officially your day!</p>
+    <h1>Happy Birthday<br>Ruzina!</h1>
+
+    <div class="cake" id="cakeEl">
+      <div class="candles">
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+      </div>
+      <div class="tier1"></div>
+      <div class="tier2"></div>
+    </div>
+
+    <p id="wishTxt">Close your eyes, make a wish, then tap the cake to blow out the candles. ✨</p>
+    <button id="wishBtn" class="hidden" onclick="show('message')">Read Your Note 💌</button>
+  </div>
+</section>
+
+<!-- PAGE 3: PERSONAL NOTE (edit your message here) -->
+<section class="page hidden" id="message">
+  <div class="card">
+    <div style="font-size:50px">💌</div>
+    <h2>A Little Birthday Note</h2>
+    <p> Ruzina,</p>
+    <p>On your special day, I just want to wish you endless happiness, peace, and success. May every new day bring you something beautiful, and may you always have reasons to smile.</p>
+    <p>I'm sorry if I ever tell you something that upsets you.</p>
+    <p>Keep being the wonderful person you are. You deserve all the happiness in the world.</p>
+    <p style="font-family:'Dancing Script',cursive;font-size:1.7rem;color:var(--head)">With lots of Wishes</p>
+    <button onclick="showFinal()">Tap for Your Final Surprise</button>
+  </div>
+</section>
+
+<!-- PAGE 4: FINAL SURPRISE -->
+<section class="page hidden" id="final">
+  <div style="font-size:70px;animation:bounce 1.5s infinite">🎉</div>
+  <h1>Happy Birthday,<br>Ruzina! 💗</h1>
+  <p>Today is all about you. Keep smiling, keep shining, and have a beautiful year ahead.</p>
+  <div style="font-size:44px">🌸 🎂 🌸</div>
+  <button onclick="restart()">Replay Your Surprise ↻</button>
+</section>
+
+<script>
+/* ===== Navigation ===== */
+function show(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+function openGift(){show('cake');balloons();}
+function showFinal(){show('final');balloons();confetti();}
+function restart(){
+  document.getElementById('cakeEl').classList.remove('out');
+  document.getElementById('wishBtn').classList.add('hidden');
+  document.getElementById('wishTxt').textContent='Close your eyes, make a wish, then tap the cake to blow out the candles. ✨';
+  show('intro');
+}
+
+/* ===== Blow out candles ===== */
+document.getElementById('cakeEl').addEventListener('click',()=>{
+  const c=document.getElementById('cakeEl');
+  if(c.classList.contains('out'))return;
+  c.classList.add('out');
+  document.getElementById('wishTxt').textContent='Your wish is on its way! 🌟';
+  document.getElementById('wishBtn').classList.remove('hidden');
+  confetti();
+});
+
+/* ===== Balloons ===== */
+function balloons(){
+  const set=['🎈','💗','🎈','💕','🎈','🌸'];   // change emojis here
+  for(let i=0;i<14;i++){
+    const b=document.createElement('div');
+    b.className='balloon';
+    b.textContent=set[Math.floor(Math.random()*set.length)];
+    b.style.left=Math.random()*92+'vw';
+    b.style.animationDuration=(6+Math.random()*5)+'s';
+    b.style.animationDelay=(Math.random()*3)+'s';
+    document.body.appendChild(b);
+    setTimeout(()=>b.remove(),13000);
+  }
+}
+
+/* ===== Confetti ===== */
+const cv=document.getElementById('fx'),cx=cv.getContext('2d');
+let bits=[],raf=null;
+function size(){cv.width=innerWidth;cv.height=innerHeight}
+addEventListener('resize',size);size();
+
+function confetti(){
+  const cols=['#ff4f9a','#ffd166','#7bdff2','#b388eb','#ffffff','#ff9cc6'];  // confetti colors
+  for(let i=0;i<110;i++){
+    bits.push({x:innerWidth/2,y:innerHeight*0.45,
+      vx:(Math.random()-.5)*14,vy:-Math.random()*13-3,
+      r:Math.random()*6+3,c:cols[i%cols.length],a:Math.random()*6,life:0});
+  }
+  if(!raf)loop();
+}
+function loop(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  bits.forEach(b=>{
+    b.vy+=.28;b.x+=b.vx;b.y+=b.vy;b.a+=.2;b.life++;
+    cx.save();cx.translate(b.x,b.y);cx.rotate(b.a);
+    cx.fillStyle=b.c;cx.fillRect(-b.r,-b.r/2,b.r*2,b.r);cx.restore();
+  });
+  bits=bits.filter(b=>b.y<innerHeight+20&&b.life<240);
+  raf=bits.length?requestAnimationFrame(loop):null;
+  if(!raf)cx.clearRect(0,0,cv.width,cv.height);
+}
+</script>
+</body>
+</html>
